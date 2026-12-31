@@ -1,5 +1,8 @@
 
-/* General styling */
+/* ==============================
+   GLOBAL STYLING
+================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -7,65 +10,86 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f6fa;
-  color: #222;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background-color: #f5f7fc;
+  color: #1e293b;
 }
 
-/* Main layout */
+/* ==============================
+   MAIN LAYOUT
+================================= */
+
 .app {
   display: flex;
   min-height: 100vh;
 }
 
-/* Sidebar */
+/* ==============================
+   SIDEBAR
+================================= */
+
 .sidebar {
   width: 250px;
-  background-color: #202b46;
+  background: linear-gradient(180deg, #172554, #202b46);
   color: white;
   padding: 30px 20px;
   flex-shrink: 0;
 }
 
 .sidebar h2 {
-  margin-bottom: 40px;
+  margin-bottom: 45px;
   font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .sidebar nav p {
   padding: 15px;
   margin-bottom: 10px;
   cursor: pointer;
-  border-radius: 8px;
-  color: #d5dbea;
+  border-radius: 9px;
+  color: #cbd5e1;
+  transition: 0.3s;
+  font-size: 15px;
 }
 
 .sidebar nav p:hover {
-  background-color: #344263;
+  background-color: #394b75;
   color: white;
+  transform: translateX(4px);
 }
 
-/* Main content */
+/* ==============================
+   MAIN CONTENT
+================================= */
+
 .main-content {
   flex: 1;
   padding: 35px;
   min-width: 0;
+  overflow-x: hidden;
 }
 
 header {
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 header h1 {
   font-size: 30px;
   margin-bottom: 10px;
+  color: #172554;
+  font-weight: 700;
 }
 
 header p {
-  color: #777;
+  color: #64748b;
+  font-size: 15px;
 }
 
-/* Statistics cards */
+/* ==============================
+   STATISTICS CARDS
+================================= */
+
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -76,67 +100,101 @@ header p {
 .card {
   background-color: white;
   padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 14px;
+  border: 1px solid #edf0f7;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
 }
 
 .card h3 {
   font-size: 15px;
-  color: #777;
-  margin-bottom: 20px;
+  color: #64748b;
+  margin-bottom: 18px;
+  font-weight: 500;
 }
 
 .card h2 {
   font-size: 30px;
-  color: #354c80;
+  color: #4f46e5;
+  font-weight: 700;
 }
 
-/* Recent applications */
+/* ==============================
+   ANALYTICS SECTION
+================================= */
+
+.analytics-section {
+  margin-bottom: 35px;
+}
+
+.analytics-heading {
+  margin-bottom: 20px;
+}
+
+.analytics-heading h2 {
+  font-size: 22px;
+  color: #172554;
+  margin-bottom: 7px;
+}
+
+.analytics-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.analytics-card {
+  background-color: white;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1px solid #edf0f7;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+  min-width: 0;
+}
+
+.analytics-card h3 {
+  font-size: 17px;
+  color: #334155;
+  margin-bottom: 15px;
+}
+
+/* ==============================
+   RECENT APPLICATIONS
+================================= */
+
 .applications {
   background-color: white;
   padding: 25px;
-  border-radius: 12px;
+  border-radius: 14px;
   min-height: 200px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border: 1px solid #edf0f7;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
 }
 
 .applications h2 {
   margin-bottom: 20px;
   font-size: 21px;
+  color: #172554;
 }
 
 .applications p {
-  color: #888;
+  color: #64748b;
 }
 
-/* Responsive layout */
-@media (max-width: 900px) {
-  .stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+/* ==============================
+   APPLICATION FORM
+================================= */
 
-@media (max-width: 600px) {
-  .app {
-    flex-direction: column;
-  }
-
-  .sidebar {
-    width: 100%;
-  }
-
-  .sidebar h2 {
-    margin-bottom: 20px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr;
-  }
-
-  .main-content {
-    padding: 20px;
-  }
-}
 .applications form {
   display: flex;
   flex-direction: column;
@@ -148,30 +206,46 @@ header p {
 .applications form label {
   font-weight: 600;
   margin-top: 8px;
+  color: #334155;
 }
 
 .applications form input,
 .applications form select {
   padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
   font-size: 15px;
   width: 100%;
+  outline: none;
+  background: white;
+}
+
+.applications form input:focus,
+.applications form select:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
 }
 
 .applications form button {
   padding: 12px;
-  background-color: #202b46;
+  background: #4f46e5;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: 8px;
   font-size: 15px;
   margin-top: 15px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .applications form button:hover {
-  background-color: #34466e;
+  background-color: #4338ca;
 }
+
+/* ==============================
+   SEARCH AND FILTER
+================================= */
+
 .search-filter {
   display: flex;
   gap: 15px;
@@ -182,9 +256,16 @@ header p {
 .search-filter input,
 .search-filter select {
   padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 15px;
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: white;
+}
+
+.search-filter input:focus,
+.search-filter select:focus {
+  border-color: #6366f1;
 }
 
 .search-filter input {
@@ -194,4 +275,669 @@ header p {
 
 .search-filter select {
   min-width: 180px;
+}
+
+/* ==============================
+   APPLICATION BUTTONS
+================================= */
+
+.applications button {
+  padding: 10px 16px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: 0.3s;
+}
+
+.applications button:hover {
+  background-color: #4338ca;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .sidebar h2 {
+    margin-bottom: 20px;
+  }
+
+  .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .sidebar nav p {
+    padding: 10px;
+    margin-bottom: 5px;
+    font-size: 13px;
+  }
+
+  .main-content {
+    padding: 20px;
+  }
+
+  header h1 {
+    font-size: 25px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .analytics-card {
+    padding: 12px;
+  }
+
+  .search-filter {
+    flex-direction: column;
+  }
+
+  .search-filter input,
+  .search-filter select {
+    width: 100%;
+  }
+}
+
+/* ==============================
+   KANBAN BOARD
+================================= */
+
+.kanban-section {
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+.kanban-heading {
+  margin-bottom: 25px;
+}
+
+.kanban-heading h2 {
+  font-size: 24px;
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.kanban-heading p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+  width: 100%;
+}
+
+.kanban-column {
+  background: #eef2ff;
+  padding: 15px;
+  border-radius: 12px;
+  min-height: 350px;
+  border: 1px solid #e0e7ff;
+}
+
+.kanban-column-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.kanban-column-heading h3 {
+  font-size: 15px;
+  color: #334155;
+}
+
+.kanban-column-heading span {
+  background: #e0e7ff;
+  color: #4338ca;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.kanban-card {
+  background: white;
+  padding: 17px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.04);
+  cursor: grab;
+  transition: 0.2s;
+}
+
+.kanban-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.kanban-card:active {
+  cursor: grabbing;
+}
+
+.kanban-card h4 {
+  color: #1e293b;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.kanban-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.kanban-card small {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.kanban-empty {
+  color: #94a3b8;
+  text-align: center;
+  padding: 35px 5px;
+  font-size: 13px;
+}
+
+/* Responsive Kanban Board */
+
+@media (max-width: 1100px) {
+  .kanban-board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .kanban-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==============================
+   APPLICATION DETAILS POPUP
+================================= */
+
+.kanban-card button {
+  width: 100%;
+  padding: 9px 12px;
+  margin-top: 14px;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.kanban-card button:hover {
+  background-color: #4338ca;
+}
+
+.details-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+}
+
+.details-modal {
+  background: white;
+  width: 100%;
+  max-width: 480px;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.details-modal h2 {
+  color: #172554;
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+.details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.details-content p {
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.details-content strong {
+  color: #1e293b;
+}
+
+.details-modal > button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 25px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.details-modal > button:hover {
+  background: #4338ca;
+}
+
+@media (max-width: 600px) {
+  .details-modal {
+    padding: 22px;
+  }
+}
+
+/* ==============================
+   DARK MODE
+================================= */
+
+.app.dark-mode {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.dark-mode .main-content {
+  background-color: #0f172a;
+}
+
+.dark-mode header h1 {
+  color: #f1f5f9;
+}
+
+.dark-mode header p {
+  color: #94a3b8;
+}
+
+/* Statistics Cards */
+
+.dark-mode .card {
+  background-color: #1e293b;
+  border-color: #334155;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dark-mode .card h3 {
+  color: #cbd5e1;
+}
+
+.dark-mode .card h2 {
+  color: #a5b4fc;
+}
+
+/* Applications Section */
+
+.dark-mode .applications {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.dark-mode .applications h2 {
+  color: #f1f5f9;
+}
+
+.dark-mode .applications p,
+.dark-mode .applications label {
+  color: #cbd5e1;
+}
+
+/* Search and Filter */
+
+.dark-mode .search-filter input,
+.dark-mode .search-filter select,
+.dark-mode .applications form input,
+.dark-mode .applications form select {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  border-color: #475569;
+}
+
+/* Analytics */
+
+.dark-mode .analytics-heading h2 {
+  color: #f1f5f9;
+}
+
+.dark-mode .analytics-heading p {
+  color: #94a3b8;
+}
+
+.dark-mode .analytics-card {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.dark-mode .analytics-card h3 {
+  color: #e2e8f0;
+}
+
+/* Kanban Board */
+
+.dark-mode .kanban-heading h2 {
+  color: #f1f5f9;
+}
+
+.dark-mode .kanban-heading p {
+  color: #94a3b8;
+}
+
+.dark-mode .kanban-column {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+.dark-mode .kanban-column-heading h3 {
+  color: #f1f5f9;
+}
+
+.dark-mode .kanban-column-heading span {
+  background-color: #334155;
+  color: #c7d2fe;
+}
+
+.dark-mode .kanban-card {
+  background-color: #0f172a;
+  border-color: #475569;
+}
+
+.dark-mode .kanban-card h4 {
+  color: #f1f5f9;
+}
+
+.dark-mode .kanban-card p,
+.dark-mode .kanban-card small,
+.dark-mode .kanban-empty {
+  color: #94a3b8;
+}
+
+/* Application Details Popup */
+
+.dark-mode .details-modal {
+  background-color: #1e293b;
+}
+
+.dark-mode .details-modal h2 {
+  color: #f1f5f9;
+}
+
+.dark-mode .details-content p {
+  color: #cbd5e1;
+}
+
+.dark-mode .details-content strong {
+  color: #f1f5f9;
+}
+
+/* Dark Mode Toggle Button */
+
+.theme-toggle {
+  width: 100%;
+  padding: 13px;
+  margin-top: 35px;
+  background-color: #394b75;
+  color: white;
+  border: 1px solid #64748b;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: #4f46e5;
+}
+
+/* Smooth Theme Transition */
+
+.app,
+.app .card,
+.app .applications,
+.app .analytics-card,
+.app .kanban-column,
+.app .kanban-card,
+.app .details-modal {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ==============================
+   NOTIFICATION SYSTEM
+================================= */
+
+.notification-area {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  margin-bottom: 20px;
+  z-index: 100;
+}
+
+.notification-bell {
+  position: relative;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background-color: white;
+  font-size: 21px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.notification-bell:hover {
+  background-color: #eef2ff;
+  transform: scale(1.05);
+}
+
+.notification-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 5px;
+  border-radius: 20px;
+  background-color: #ef4444;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 55px;
+  right: 0;
+  width: 350px;
+  max-width: calc(100vw - 40px);
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 17px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-header h3 {
+  color: #172554;
+  font-size: 17px;
+}
+
+.notification-header button {
+  border: none;
+  background: none;
+  color: #64748b;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.notification-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-actions button {
+  border: none;
+  background: none;
+  color: #4f46e5;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.notification-actions button:disabled {
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.notification-list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.notification-item {
+  padding: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-item.unread {
+  background-color: #eef2ff;
+  border-left: 3px solid #4f46e5;
+}
+
+.notification-item.read {
+  background-color: white;
+}
+
+.notification-item p {
+  color: #334155;
+  font-size: 13px;
+  margin-bottom: 7px;
+}
+
+.notification-item small {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.no-notifications {
+  padding: 25px 15px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+/* Notification Dark Mode */
+
+.dark-mode .notification-bell {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+.dark-mode .notification-bell:hover {
+  background-color: #334155;
+}
+
+.dark-mode .notification-panel {
+  background-color: #1e293b;
+  border-color: #475569;
+}
+
+.dark-mode .notification-header {
+  border-color: #475569;
+}
+
+.dark-mode .notification-header h3 {
+  color: #f1f5f9;
+}
+
+.dark-mode .notification-header button {
+  color: #cbd5e1;
+}
+
+.dark-mode .notification-actions {
+  border-color: #475569;
+}
+
+.dark-mode .notification-item {
+  border-color: #475569;
+  background-color: #1e293b;
+}
+
+.dark-mode .notification-item.unread {
+  background-color: #263653;
+}
+
+.dark-mode .notification-item p {
+  color: #e2e8f0;
+}
+
+.dark-mode .notification-item small {
+  color: #94a3b8;
+}
+
+.dark-mode .no-notifications {
+  color: #94a3b8;
+}
+
+@media (max-width: 600px) {
+  .notification-panel {
+    right: 0;
+    width: 320px;
+  }
 }

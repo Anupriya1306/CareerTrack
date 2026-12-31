@@ -1,6 +1,8 @@
 
 import { useState, useEffect } from 'react'
 import ApplicationForm from './ApplicationForm'
+import Analytics from './Analytics'
+import Kanban from './Kanban'
 import './App.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/applications'
@@ -13,6 +15,59 @@ function App() {
   const [sortOrder, setSortOrder] = useState('newest')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+
+  // Dark mode state
+  const [darkMode, setDarkMode] = useState(
+    () => localStorage.getItem('careertrack-theme') === 'dark'
+  )
+
+  // Notification state
+  const [notifications, setNotifications] = useState(() => {
+    try {
+      return JSON.parse(
+        localStorage.getItem('careertrack-notifications') || '[]'
+      )
+    } catch {
+      return []
+    }
+  })
+
+  const [showNotifications, setShowNotifications] = useState(false)
+
+  const unreadCount = notifications.filter(
+    notification => !notification.read
+  ).length
+
+  // Add notification
+  function addNotification(message) {
+    const newNotification = {
+      id: Date.now() + Math.random(),
+      message,
+      time: new Date().toLocaleString(),
+      read: false
+    }
+
+    setNotifications(previousNotifications => [
+      newNotification,
+      ...previousNotifications
+    ])
+  }
+
+  // Save theme preference
+  useEffect(() => {
+    localStorage.setItem(
+      'careertrack-theme',
+      darkMode ? 'dark' : 'light'
+    )
+  }, [darkMode])
+
+  // Save notifications
+  useEffect(() => {
+    localStorage.setItem(
+      'careertrack-notifications',
+      JSON.stringify(notifications)
+    )
+  }, [notifications])
 
   // Get applications from MongoDB
   useEffect(() => {
@@ -60,6 +115,10 @@ function App() {
         savedApplication
       ])
 
+      addNotification(
+        `New application added: ${savedApplication.company}`
+      )
+
       setSearchTerm('')
       setStatusFilter('All')
 
@@ -98,6 +157,10 @@ function App() {
         )
       )
 
+      addNotification(
+        `${updatedApplication.company} status changed to ${newStatus}`
+      )
+
     } catch (error) {
       window.alert(error.message)
     }
@@ -114,6 +177,10 @@ function App() {
     }
 
     try {
+      const applicationToDelete = applications.find(
+        app => app._id === id
+      )
+
       const response = await fetch(`${API_URL}/${id}`, {
         method: 'DELETE'
       })
@@ -128,9 +195,28 @@ function App() {
         previousApplications.filter(app => app._id !== id)
       )
 
+      addNotification(
+        `Application deleted: ${applicationToDelete?.company || 'Unknown company'}`
+      )
+
     } catch (error) {
       window.alert(error.message)
     }
+  }
+
+  // Mark all notifications as read
+  function markAllAsRead() {
+    setNotifications(previousNotifications =>
+      previousNotifications.map(notification => ({
+        ...notification,
+        read: true
+      }))
+    )
+  }
+
+  // Clear all notifications
+  function clearNotifications() {
+    setNotifications([])
   }
 
   // Search and filter applications
@@ -163,7 +249,7 @@ function App() {
   })
 
   return (
-    <div className="app">
+    <div className={`app ${darkMode ? 'dark-mode' : ''}`}>
 
       <aside className="sidebar">
         <h2>CareerTrack</h2>
@@ -177,6 +263,10 @@ function App() {
             My Applications
           </p>
 
+          <p onClick={() => setActivePage('Kanban')}>
+            Kanban Board
+          </p>
+
           <p onClick={() => setActivePage('Add Application')}>
             Add Application
           </p>
@@ -185,9 +275,97 @@ function App() {
             Settings
           </p>
         </nav>
+
+        {/* Dark Mode Toggle */}
+        <button
+          type="button"
+          className="theme-toggle"
+          onClick={() => setDarkMode(previousMode => !previousMode)}
+        >
+          {darkMode ? '☀️ Light Mode' : '🌙 Dark Mode'}
+        </button>
+
       </aside>
 
       <main className="main-content">
+
+        {/* Notification Bell */}
+        <div className="notification-area">
+
+          <button
+            type="button"
+            className="notification-bell"
+            onClick={() => setShowNotifications(previous => !previous)}
+          >
+            🔔
+            {unreadCount > 0 && (
+              <span className="notification-count">
+                {unreadCount}
+              </span>
+            )}
+          </button>
+
+          {/* Notification Panel */}
+          {showNotifications && (
+            <div className="notification-panel">
+
+              <div className="notification-header">
+                <h3>Notifications</h3>
+
+                <button
+                  type="button"
+                  onClick={() => setShowNotifications(false)}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className="notification-actions">
+
+                <button
+                  type="button"
+                  onClick={markAllAsRead}
+                  disabled={unreadCount === 0}
+                >
+                  Mark all as read
+                </button>
+
+                <button
+                  type="button"
+                  onClick={clearNotifications}
+                  disabled={notifications.length === 0}
+                >
+                  Clear all
+                </button>
+
+              </div>
+
+              <div className="notification-list">
+
+                {notifications.length === 0 ? (
+                  <p className="no-notifications">
+                    No notifications yet.
+                  </p>
+                ) : (
+                  notifications.map(notification => (
+
+                    <div
+                      className={`notification-item ${notification.read ? 'read' : 'unread'}`}
+                      key={notification.id}
+                    >
+                      <p>{notification.message}</p>
+                      <small>{notification.time}</small>
+                    </div>
+
+                  ))
+                )}
+
+              </div>
+
+            </div>
+          )}
+
+        </div>
 
         {error && (
           <p style={{ color: 'red' }}>{error}</p>
@@ -235,6 +413,9 @@ function App() {
 
                 </section>
 
+                {/* Analytics Dashboard */}
+                <Analytics applications={applications} />
+
                 <section className="applications">
                   <h2>Recent Applications</h2>
 
@@ -251,6 +432,13 @@ function App() {
                   )}
                 </section>
               </>
+            )}
+
+            {activePage === 'Kanban' && (
+              <Kanban
+                applications={applications}
+                onStatusChange={editApplication}
+              />
             )}
 
             {activePage === 'Add Application' && (

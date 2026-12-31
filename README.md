@@ -8,6 +8,11 @@ Users can add job applications, view application details, update application sta
 
 The application provides a simple dashboard to monitor job application progress.
 
+## Live Demo
+
+- **Live Application:** [ADD YOUR VERCEL URL]
+- **GitHub Repository:** https://github.com/Anupriya1306/CareerTrack
+
 ## Features
 
 - Dashboard displaying total applications.
@@ -47,6 +52,11 @@ The application provides a simple dashboard to monitor job application progress.
 - Git and GitHub
 - Code0 VS Code Extension
 
+### Deployment
+- Vercel – Frontend Hosting
+- Render – Backend Hosting
+- MongoDB Atlas – Cloud Database
+
 ## Project Architecture
 
 ```text
@@ -82,7 +92,7 @@ CareerTrack/
 | GET | /api/applications | Retrieve all applications |
 | POST | /api/applications | Add an application |
 | PUT | /api/applications/:id | Update an application |
-| DELETE | /api/applications/:id | Delete an application |
+| DELETE | /api/applications/:id | Delete applications |
 
 ## Installation and Setup
 
@@ -95,7 +105,7 @@ CareerTrack/
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Anupriya1306/CareerTrack.git
 cd CareerTrack
 ```
 
@@ -118,7 +128,7 @@ PORT=5000
 Start the backend:
 
 ```bash
-node index.js
+npm start
 ```
 
 ### 3. Setup Frontend
@@ -128,6 +138,17 @@ Open another terminal:
 ```bash
 cd client
 npm install
+```
+
+Create a `.env` file inside the client folder:
+
+```env
+VITE_API_URL=http://localhost:5000/api/applications
+```
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
 
@@ -149,6 +170,8 @@ The application was tested for:
 - Invalid application status validation.
 - Invalid MongoDB ID handling.
 - Missing required field handling.
+- Live frontend and backend connectivity.
+- CRUD operations using the deployed application.
 
 ## Code0 and AI-Assisted Development Experience
 
@@ -174,11 +197,14 @@ AI assistance was used as a development aid. The generated suggestions were revi
 - Application reminders and notifications.
 - Detailed application view.
 - Pagination.
-- Deployment to cloud hosting platforms.
 
 ## Project Status
 
-Core application functionality and backend API testing have been completed locally. Deployment and further enhancements are planned.
+The core application functionality has been implemented and tested.
+
+The React frontend is deployed on Vercel, the Express backend is deployed on Render, and MongoDB Atlas is used for cloud data storage.
+
+The live application has been tested for creating, updating, deleting, and retrieving job applications.
 
 ## Author
 

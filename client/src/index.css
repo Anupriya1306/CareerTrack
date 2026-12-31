@@ -1,0 +1,31 @@
+
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Root styling */
+html, body, #root {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Body styling */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f6fa;
+  color: #222;
+}
+
+/* Heading styling */
+h1, h2, h3 {
+  font-family: Arial, sans-serif;
+}
+
+/* Button styling */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}

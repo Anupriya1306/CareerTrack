@@ -220,19 +220,29 @@ The application was tested for:
 
 ## Code0 and AI-Assisted Development Experience
 
-Code0 was used as a development assistance tool during the project.
+## AI Development Experience – Code0
 
-### Code0 Activity 1 – Frontend Code Review
+Code0 was used as an AI development assistant to review the CareerTrack application. Its suggestions were independently checked against the actual implementation.
 
-**Task:** Reviewed the CareerTrack React frontend.
+### Activity 1 – Frontend Code Review
+- Reviewed the React frontend.
+- Identified implemented features and possible improvements.
+- Independently tested application operations.
+- Outcome: Identified areas for improving usability and functionality.
 
-**What Code0 helped with:** Identified implemented features, missing functionality, and possible improvements.
+### Activity 2 – Backend API and Security Review
+- Reviewed Express routes, Mongoose schema and server configuration.
+- Examined CRUD operations, validation and error handling.
+- Identified possible improvements in CORS, authentication, pagination and request validation.
+- Outcome: Better understanding of backend security and scalability.
 
-**Independent verification:** Reviewed the React components and manually tested adding, viewing, editing, and deleting applications.
+### Activity 3 – React Frontend and Accessibility Review
+- Reviewed React component structure, state management, accessibility and responsive design.
+- Examined possible React key issues and performance improvements.
+- Independently compared suggestions with the current implementation and identified outdated findings.
+- Outcome: Improved understanding of accessibility and critical evaluation of AI-generated suggestions.
 
-**Outcome:** Identified areas for improvement, including search, filtering, validation, and data persistence.
-
-AI assistance was used as a development aid. Suggestions were reviewed and functionality was independently tested.
+**AI Development Approach:** Code0 was used for code reviews and recommendations. Suggestions were independently verified before considering any changes.
 
 ## Future Enhancements
 

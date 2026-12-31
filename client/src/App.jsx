@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import ApplicationForm from './ApplicationForm'
 import './App.css'
 
-const API_URL = 'http://localhost:5000/api/applications'
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/applications'
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard')

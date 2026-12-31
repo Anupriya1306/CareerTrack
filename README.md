@@ -4,29 +4,62 @@
 
 CareerTrack is a MERN stack web application designed to help job seekers manage and track their job applications in one place.
 
-Users can add job applications, view application details, update application statuses, search and filter applications, sort records, and delete applications.
-
-The application provides a simple dashboard to monitor job application progress.
+It provides a centralized dashboard to monitor application progress, organize job opportunities, track interview stages, and manage application records efficiently.
 
 ## Live Demo
 
-- **Live Application:** [ADD YOUR VERCEL URL]
+- **Live Application:** https://career-track-virid.vercel.app/
 - **GitHub Repository:** https://github.com/Anupriya1306/CareerTrack
+- **Backend API:** https://careertrack-tv7a.onrender.com/api/applications
+
+## Screenshots
+
+### 1. Dashboard and Analytics
+![CareerTrack Dashboard](screenshots/dashboard.png)
+
+### 2. My Applications
+![My Applications](screenshots/applications.png)
+
+### 3. Kanban Board
+![Kanban Board](screenshots/kanban.png)
+
+### 4. Dark Mode and Notifications
+![Dark Mode and Notifications](screenshots/dark-mode-notifications.png)
 
 ## Features
 
-- Dashboard displaying total applications.
-- Application statistics for Applied, Interview, Selected, and Rejected.
+### Dashboard
+- Total job application statistics.
+- Interview, Selected, and Rejected counts.
+- Recent application overview.
+- Analytics dashboard with charts.
+- Application status visualization.
+- Monthly application statistics.
+
+### Application Management
 - Add new job applications.
-- View all saved applications.
+- View saved application details.
 - Update application status.
 - Delete applications.
-- Search applications by company name.
-- Filter applications by status.
-- Sort applications by date and company name.
-- Form validation.
-- Backend validation using Mongoose.
-- MongoDB data persistence.
+- Search by company name.
+- Filter by application status.
+- Sort by date and company name.
+- Form validation and error handling.
+
+### Kanban Board
+- Four application stages: Applied, Interview, Selected, and Rejected.
+- Drag-and-drop application cards.
+- Automatic status updates.
+- Application details popup.
+
+### Additional Features
+- Dark Mode and Light Mode.
+- Saved theme preference.
+- In-app notification system.
+- Unread notification count.
+- Mark all notifications as read.
+- Clear notification history.
+- Notifications for adding, updating, and deleting applications.
 - Responsive user interface.
 
 ## Technologies Used
@@ -37,6 +70,7 @@ The application provides a simple dashboard to monitor job application progress.
 - JavaScript
 - HTML5
 - CSS3
+- Recharts
 
 ### Backend
 - Node.js
@@ -68,7 +102,9 @@ CareerTrack/
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── index.css
-│   │   └── ApplicationForm.jsx
+│   │   ├── ApplicationForm.jsx
+│   │   ├── Analytics.jsx
+│   │   └── Kanban.jsx
 │   ├── package.json
 │   └── README.md
 │
@@ -81,6 +117,12 @@ CareerTrack/
 │   ├── .env.example
 │   └── package.json
 │
+├── screenshots/
+│   ├── dashboard.png
+│   ├── applications.png
+│   ├── kanban.png
+│   └── dark-mode-notifications.png
+│
 ├── .gitignore
 └── README.md
 ```
@@ -89,10 +131,10 @@ CareerTrack/
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/applications | Retrieve all applications |
-| POST | /api/applications | Add an application |
-| PUT | /api/applications/:id | Update an application |
-| DELETE | /api/applications/:id | Delete applications |
+| GET | `/api/applications` | Retrieve all applications |
+| POST | `/api/applications` | Add a new application |
+| PUT | `/api/applications/:id` | Update an application |
+| DELETE | `/api/applications/:id` | Delete an application |
 
 ## Installation and Setup
 
@@ -101,8 +143,9 @@ CareerTrack/
 - Node.js and npm
 - MongoDB Atlas account
 - Visual Studio Code
+- Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Anupriya1306/CareerTrack.git
@@ -164,14 +207,16 @@ The application was tested for:
 - Updating application statuses.
 - Deleting applications.
 - Searching, filtering, and sorting records.
+- Drag-and-drop functionality in the Kanban board.
 - Data persistence after refreshing the browser.
 - Required-field validation.
-- Invalid job type validation.
-- Invalid application status validation.
+- Invalid job type and application status handling.
 - Invalid MongoDB ID handling.
 - Missing required field handling.
 - Live frontend and backend connectivity.
 - CRUD operations using the deployed application.
+- Dark Mode preference persistence.
+- Notification creation and persistence.
 
 ## Code0 and AI-Assisted Development Experience
 
@@ -187,16 +232,15 @@ Code0 was used as a development assistance tool during the project.
 
 **Outcome:** Identified areas for improvement, including search, filtering, validation, and data persistence.
 
-AI assistance was used as a development aid. The generated suggestions were reviewed and functionality was independently tested.
+AI assistance was used as a development aid. Suggestions were reviewed and functionality was independently tested.
 
 ## Future Enhancements
 
-- User registration and login.
+- User registration and authentication.
 - Individual user profiles.
 - Resume upload and management.
-- Application reminders and notifications.
-- Detailed application view.
-- Pagination.
+- Email and push notification reminders.
+- Pagination for large application records.
 
 ## Project Status
 
